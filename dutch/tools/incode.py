@@ -31,6 +31,15 @@ def _read_dir(base, subdirs):
 CACHE = pathlib.Path(__file__).resolve().parent.parent / "repos" / ".incode-cache"
 
 
+def _prefetch(repo, ref):
+    """In een gedeeltelijke clone (--filter=blob:none) haalt git ontbrekende bestanden één voor één op; voor een
+    grote app duurt dat meer dan 10 minuten. Een losse worktree uitchecken haalt ze in één keer op (~15 s)."""
+    wt = pathlib.Path(repo).parent / f".wt-{pathlib.Path(repo).name}-{ref}"
+    if not wt.exists():
+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "-q", "--detach", str(wt), ref],
+                       capture_output=True)
+
+
 def _read_ref(repo, ref, subdirs):
     """Code van een tag/branch. Cache per commit-sha (een tag verandert niet), en alle bestanden in één
     git-proces (cat-file --batch) in plaats van één 'git show' per bestand."""
@@ -72,10 +81,12 @@ class Code:
 
     @classmethod
     def app(cls, name, release=None, subdirs=("src", "lib", "templates", "appinfo")):
+        """release: één tag of een lijst/tuple van tags (bv. de nieuwste release per ondersteunde serverversie)."""
         repo = ROOT / "repos/nextcloud-apps" / name
         v = {"main": _read_dir(repo, subdirs)}
-        if release:
-            v[release] = _read_ref(repo, release, subdirs)
+        for rel in ([release] if isinstance(release, str) else (release or [])):
+            _prefetch(repo, rel)
+            v[rel] = _read_ref(repo, rel, subdirs)
         return cls(v)
 
     def where(self, source):
