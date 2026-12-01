@@ -110,8 +110,13 @@ def _diff(name, a, b):
     return f"{name}: " + ", ".join(parts)
 
 
+DOCS_LANG = re.compile(r"(docs\.nextcloud\.com/server/[^/\s]+/(?:user|admin)_manual/)(?:en|nl)/")
+
+
 def check_pair(src, tr):
     errs, warns = [], []
+    # Beslissing vertaler 01-12-2026: links naar de Nextcloud-handleiding mogen naar de Nederlandse versie (/nl/)
+    src, tr = DOCS_LANG.sub(r"\1nl/", src), DOCS_LANG.sub(r"\1nl/", tr)
     for name, rx in (("placeholder", PLACEHOLDER), ("code tussen backticks", BACKTICK),
                      ("HTML-entiteit", ENTITY), ("URL", URL), ("e-mailadres", EMAIL),
                      ("escape-teken", LITERAL_ESCAPE), ("vet (**/__)", MD_BOLD), ("cursief (*/_)", MD_ITALIC),
