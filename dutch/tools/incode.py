@@ -28,13 +28,27 @@ def _read_dir(base, subdirs):
     return _norm("\n".join(parts))
 
 
+CACHE = pathlib.Path(__file__).resolve().parent.parent / "repos" / ".incode-cache"
+
+
 def _read_ref(repo, ref, subdirs):
+    """Code van een tag/branch. Cache per commit-sha (een tag verandert niet), en alle bestanden in één
+    git-proces (cat-file --batch) in plaats van één 'git show' per bestand."""
+    sha = subprocess.run(["git", "-C", str(repo), "rev-parse", ref + "^{commit}"], capture_output=True,
+                         text=True).stdout.strip()
+    cache = CACHE / f"{pathlib.Path(repo).name}-{sha}-{'_'.join(subdirs)}.txt"
+    if sha and cache.exists():
+        return cache.read_text(encoding="utf-8")
     files = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", ref], capture_output=True,
-                           text=True).stdout.split()
+                           text=True).stdout.split("\n")
     files = [f for f in files if any(f.startswith(sd + "/") for sd in subdirs) and f.endswith(EXT) and "/l10n/" not in f]
-    parts = [subprocess.run(["git", "-C", str(repo), "show", f"{ref}:{f}"], capture_output=True).stdout
-             .decode("utf-8", "ignore") for f in files]
-    return _norm("\n".join(parts))
+    out = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], input="".join(f"{ref}:{f}\n" for f in files)
+                         .encode("utf-8"), capture_output=True).stdout
+    text = _norm(out.decode("utf-8", "ignore"))
+    if sha:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cache.write_text(text, encoding="utf-8", newline="\n")
+    return text
 
 
 def _norm(text):
