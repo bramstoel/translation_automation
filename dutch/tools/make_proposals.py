@@ -16,7 +16,9 @@ build:    leest drafts.json en schrijft proposals.json (voor check.py, sheet.py 
 
 drafts.json-rij (alleen 'id' en 'voorstel'/'vervang' en 'groep' zijn verplicht):
     {"id": "...", "bron": "...", "huidig": "...", "voorstel": "...", "groep": "eindteken",
-     "toelichting": "...", "vraag": ""}
+     "toelichting": "...", "vraag": "", "goed_lezen": ""}
+'goed_lezen' (optioneel, SPAARZAAM): alleen waar de betekenis zonder context makkelijk misgaat (korte string zonder
+duidelijke context, ontkenning, vrij vertaald). Twijfels van Claude horen in 'vraag', niet hier.
 'bron' en 'huidig' zijn alleen ter informatie; build haalt ze opnieuw uit fetched.json.
 """
 import json
@@ -152,6 +154,7 @@ def build(folder, de_path=None):
             "occurrences": (x.get("developer_comment") or x.get("occurrences") or "").strip(),
             "source": _src(x), "de": _de_lookup(de, x), "current": cur, "proposed": prop,
             "group": d.get("groep", ""), "note": d.get("toelichting", ""), "question": d.get("vraag", ""),
+            "read_carefully": d.get("goed_lezen", ""),
             "character_limit": x.get("character_limit"),
         })
     if errors:
