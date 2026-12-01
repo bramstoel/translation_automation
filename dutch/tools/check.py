@@ -66,6 +66,7 @@ WARN_NL = [
     (re.compile(r"\b(genodigde\w*|aanwezigen)\b", re.I), "attendee → deelnemer"),
     (re.compile(r"\bkamer(s|naam|type)?\b", re.I), "room → ruimte"),
     (re.compile(r"\b(embed|insluit)[- ]?code\b", re.I), "embed code → invoegcode"),
+    (re.compile(r"\brijke tekst\b", re.I), "rich text → opgemaakte tekst"),
     (re.compile(r"\bremote[- ]?adres\w*", re.I), "remote address → extern adres"),
     (re.compile(r"\bregionale instelling(en)?\b", re.I), "locale → landinstelling"),
     (re.compile(r"\b(eerste|laatste) (login|aanmelding)\b", re.I), "login (moment) → ingelogd"),
