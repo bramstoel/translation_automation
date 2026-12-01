@@ -241,5 +241,17 @@
    "event (agenda)"
   ],
   "reden": "Gebeurtenissen in de activiteitenstroom, geen agenda-afspraken."
+ },
+ "{relative}% used": {
+  "negeer": [
+   "placeholder"
+  ],
+  "reden": "Geen printf-string: '% g' in '% gebruikt' is gewone tekst na {relative}%."
+ },
+ "shared by %s": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Staat als losse regel in de kop van een openbare deling: hoofdletter aan het begin."
  }
 }
