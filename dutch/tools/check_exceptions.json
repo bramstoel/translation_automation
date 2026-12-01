@@ -259,5 +259,17 @@
    "e-mailadres"
   ],
   "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
+ },
+ "Virgin Islands, U.S.": {
+  "negeer": [
+   "eindteken"
+  ],
+  "reden": "De punt hoort bij de afkorting U.S.; in het Nederlands geen afkorting."
+ },
+ "# Welcome to Nextcloud Talk\n\nNextcloud Talk is a private and powerful messaging app that integrates with Nextcloud. Chat in private or group conversations, collaborate over voice and video calls, organize webinars and events, customize your conversations and more.": {
+  "negeer": [
+   "event (agenda)"
+  ],
+  "reden": "Events zijn hier evenementen (webinars), geen agenda-afspraken."
  }
 }
