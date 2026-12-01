@@ -253,5 +253,11 @@
    "beginhoofdletter"
   ],
   "reden": "Staat als losse regel in de kop van een openbare deling: hoofdletter aan het begin."
+ },
+ "email@example.com": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
  }
 }

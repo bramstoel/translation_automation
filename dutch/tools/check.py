@@ -68,6 +68,7 @@ WARN_NL = [
     (re.compile(r"\b(embed|insluit)[- ]?code\b", re.I), "embed code → invoegcode"),
     (re.compile(r"\brijke tekst\b", re.I), "rich text → opgemaakte tekst"),
     (re.compile(r"\b(ge)?(sluimer\w*|snooze\w*|gesnoozed)", re.I), "snooze → uitstellen"),
+    (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
     (re.compile(r"\bremote[- ]?adres\w*", re.I), "remote address → extern adres"),
     (re.compile(r"\bregionale instelling(en)?\b", re.I), "locale → landinstelling"),
     (re.compile(r"\b(eerste|laatste) (login|aanmelding)\b", re.I), "login (moment) → ingelogd"),
