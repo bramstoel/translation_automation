@@ -71,4 +71,5 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 | breakout room | aparte ruimte | Talk: kleinere groepen binnen een oproep | breakout room | Microsoft *aparte vergaderruimte*; volgt *room → ruimte* | Microsoft Terminology; besluit vertaler | 01-12-2026 |
 | lobby | lobby | Talk: wachtruimte vóór een gesprek | wachtruimte | Microsoft *lobby*; bestaand nl 12× | Microsoft Terminology; besluit vertaler | 01-12-2026 |
 | mention (ww./zn.) | vermelden / vermelding | Talk, Text, opmerkingen (@naam) | noemen | Bestaand nl 38× | Bestaande vertalingen; besluit vertaler | 01-12-2026 |
+| thread (Talk, chat) | thread, meervoud threads; samenstellingen aaneen (*threadtitel*, *threadacties*) | Talk: een reeks antwoorden op één bericht | lijn, draad, discussie | Microsoft-terminologie *thread*; bestaand nl 16× tegen 5× *lijn* en 2× *draad*; *gesprek* is al *conversation* | Microsoft Terminology; besluit vertaler | 01-12-2026 |
 | Mail (app-naam) | E-mail | Naam van de app nextcloud/mail | Mail | Zie uitgangspunt App-namen | Nextcloud mail-l10n; besluit vertaler | 30-11-2026 |
