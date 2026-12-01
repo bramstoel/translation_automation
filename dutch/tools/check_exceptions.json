@@ -235,5 +235,11 @@
    "samenstelling"
   ],
   "reden": "\"je Nextcloud\" is geen samenstelling."
+ },
+ "This stream will show events like additions, changes & shares": {
+  "negeer": [
+   "event (agenda)"
+  ],
+  "reden": "Gebeurtenissen in de activiteitenstroom, geen agenda-afspraken."
  }
 }
