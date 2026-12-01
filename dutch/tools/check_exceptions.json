@@ -199,5 +199,17 @@
    "veel langer"
   ],
   "reden": "Vinkje in instellingen; ruimte genoeg."
+ },
+ "name@example.org": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
+ },
+ "Please enter an email of the format name@example.com": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
  }
 }
