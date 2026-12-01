@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# lokale gegevens: nooit publiceren
+sources/
+repos/
+rounds/
+*.xlsx
+.~lock.*
+~$*
+.venv/

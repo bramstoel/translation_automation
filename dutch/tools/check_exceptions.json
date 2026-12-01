@@ -1,0 +1,239 @@
+{
+ "_uitleg": "Erkende uitzonderingen: bronstring → stukjes tekst van meldingen die voor deze string niet gelden. Alleen toevoegen na beoordeling (met reden).",
+ "__language_name__": {
+  "negeer": [
+   "vet (**/__)",
+   "beginhoofdletter"
+  ],
+  "reden": "Speciale sleutel: de vertaling is de naam van de taal (Nederlands)."
+ },
+ "Open %s": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Vertaling begint met de placeholder: '%s openen'."
+ },
+ "May.": {
+  "negeer": [
+   "eindteken"
+  ],
+  "reden": "'mei' is geen afkorting, dus geen punt."
+ },
+ "Adjusting this setting in php.ini will make Nextcloud run again": {
+  "negeer": [
+   "samenstelling"
+  ],
+  "reden": "'Nextcloud weer start': geen samenstelling."
+ },
+ "Set an admin Login.": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Gewone zin in de installatiewizard; lengte geen probleem."
+ },
+ "»%s« started remote wipe": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Onderwerpregel van een e-mail (RemoteWipeEmailListener.php); lengte geen probleem."
+ },
+ "»%s« finished remote wipe": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Onderwerpregel van een e-mail (RemoteWipeEmailListener.php); lengte geen probleem."
+ },
+ "Summarizes a text": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Taakbeschrijving (Assistent), geen knop; lengte geen probleem."
+ },
+ "Press `✏️ Edit` to change this text and make yourself at home! Multiple people can edit together. Find out more in the [documentation](https://docs.nextcloud.com/server/latest/user_manual/en/collectives/index.html) or ask [the community](https://help.nextcloud.com/tag/collectives-app).": {
+  "negeer": [
+   "code tussen backticks",
+   "tag → label"
+  ],
+  "reden": "`✏️ Edit` is de naam van de knop (Nederlands: Bewerken), geen code; 'tag' zit in de URL."
+ },
+ "Move page here": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Menu-item met ruimte voor tekst; lengte geen probleem."
+ },
+ "Copy or move page": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Menu-item met ruimte voor tekst; lengte geen probleem."
+ },
+ "Allow apps to use the Share API": {
+  "negeer": [
+   "share (zn.)"
+  ],
+  "reden": "Share API is de naam van een API."
+ },
+ "Security & setup warnings": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Kop van een sectie; lengte geen probleem."
+ },
+ "Set as primary email": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Menu-item; lengte geen probleem."
+ },
+ "Debug mode is disabled.": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Melding in de beveiligingscontrole; ruimte genoeg."
+ },
+ "Show first login": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Vinkje in dialoogvenster; ruimte genoeg."
+ },
+ "No locale set": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Korte melding; ruimte genoeg."
+ },
+ "Unset as primary email": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Menu-item, spiegelbeeld van Instellen als primair e-mailadres; goedgekeurd door vertaler."
+ },
+ "(Group)": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Staat achter een naam: \"Jan (groep)\"; kleine letter is juist."
+ },
+ "Unarchive all cards": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Menu-item; ruimte genoeg."
+ },
+ "Remove as default board": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Menu-item, spiegelbeeld van Instellen als standaardbord."
+ },
+ "Cards due today": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Titel van een dashboardwidget; ruimte genoeg."
+ },
+ "Drop your files to upload": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Tekst in het sleepvak; ruimte genoeg."
+ },
+ "Due date reminders": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Label van een instelling; ruimte genoeg."
+ },
+ "upcoming cards": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Staat niet los in de code (alleen als deel van \"No upcoming cards\")."
+ },
+ "Disable user theming": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Vinkje in beheerinstellingen; ruimte genoeg."
+ },
+ "Reset default app order": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Knop; ruimte genoeg."
+ },
+ "Legal notice link": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Label in beheerinstellingen; ruimte genoeg."
+ },
+ "Toast timeout": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Label in toegankelijkheidsinstellingen; ruimte genoeg."
+ },
+ "Move up": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Knop met pictogram; korter dan het vorige \"Verplaats naar boven\"."
+ },
+ "%n app has an update available": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Nederlandse zinsvolgorde begint met \"Voor %n app\"; geen fout."
+ },
+ "{app}'s declarative setting field: {name}": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Bron begint met placeholder; Nederlandse zin begint met \"Declaratief\"."
+ },
+ "Delete data on remove": {
+  "negeer": [
+   "veel langer"
+  ],
+  "reden": "Vinkje in instellingen; ruimte genoeg."
+ },
+ "name@example.org": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
+ },
+ "Please enter an email of the format name@example.com": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
+ },
+ "user@your-nextcloud.org": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald (gebruiker@…), besluit vertaler 01-12-2026."
+ },
+ "read-only": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Losstaand statuslabel in het conflictvenster: hoofdletter aan het begin."
+ },
+ "Failed to add the public link to your Nextcloud": {
+  "negeer": [
+   "samenstelling"
+  ],
+  "reden": "\"je Nextcloud\" is geen samenstelling."
+ },
+ "It looks like you are trying to reinstall your Nextcloud. However the file CAN_INSTALL is missing from your config directory. Please create the file CAN_INSTALL in your config folder to continue.": {
+  "negeer": [
+   "samenstelling"
+  ],
+  "reden": "\"je Nextcloud\" is geen samenstelling."
+ }
+}
