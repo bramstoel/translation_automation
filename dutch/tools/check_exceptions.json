@@ -211,5 +211,29 @@
    "e-mailadres"
   ],
   "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
+ },
+ "user@your-nextcloud.org": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald (gebruiker@…), besluit vertaler 01-12-2026."
+ },
+ "read-only": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Losstaand statuslabel in het conflictvenster: hoofdletter aan het begin."
+ },
+ "Failed to add the public link to your Nextcloud": {
+  "negeer": [
+   "samenstelling"
+  ],
+  "reden": "\"je Nextcloud\" is geen samenstelling."
+ },
+ "It looks like you are trying to reinstall your Nextcloud. However the file CAN_INSTALL is missing from your config directory. Please create the file CAN_INSTALL in your config folder to continue.": {
+  "negeer": [
+   "samenstelling"
+  ],
+  "reden": "\"je Nextcloud\" is geen samenstelling."
  }
 }
