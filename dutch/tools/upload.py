@@ -20,12 +20,16 @@ import hashlib
 import json
 import pathlib
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import tx_api  # noqa: E402
 from check import check_row  # noqa: E402
 
 LANG = "nl"
+BULK_FROM = 10        # meer rijen dan dit per resource: controle en teruglezen in bulk
+COMMENT_WORKERS = 4   # opmerkingen tegelijk plaatsen
 
 
 def _load(p):
@@ -66,6 +70,26 @@ def mark_approved(proposals, quote):
     print(f"Goedkeuring vastgelegd voor {len(rows)} rijen in {folder / 'approved.json'}")
 
 
+def _current(rows):
+    """Huidige vertaling per id. Bij veel rijen de hele resource in bulk (tot 1000 per pagina),
+    bij een handvol rijen één voor één (dan is dat sneller)."""
+    by_res = {}
+    for r in rows:
+        by_res.setdefault(r["id"].split(":s:")[0], []).append(r["id"])
+    out = {}
+    for res, ids in by_res.items():
+        if len(ids) <= BULK_FROM:
+            for i in ids:
+                out[i] = tx_api.translation(i)
+        else:
+            data, _ = tx_api.get_all("/resource_translations", {
+                "filter[resource]": res, "filter[language]": f"l:{LANG}", "limit": 1000})
+            alle = {t["id"]: t["attributes"] for t in data}
+            for i in ids:
+                out[i] = alle[i] if i in alle else tx_api.translation(i)
+    return out
+
+
 def run(proposals, dry_run):
     folder = pathlib.Path(proposals).parent
     appr_path = folder / "approved.json"
@@ -86,10 +110,13 @@ def run(proposals, dry_run):
         if not attrs.get("accept_translations"):
             sys.exit(f"Resource {res} accepteert geen vertalingen (gesloten). Upload geweigerd.")
 
+    t0 = time.time()
+
     # 1. concurrency-controle
+    current = _current(rows)
     to_send, skipped = [], []
     for r in rows:
-        now = tx_api.translation(r["id"])
+        now = current[r["id"]]
         then = fetched[r["id"]]
         if now.get("strings") != then.get("translation") or bool(now.get("reviewed")) != bool(then.get("reviewed")):
             skipped.append({"nr": r["nr"], "id": r["id"], "reden": "gewijzigd sinds ophalen",
@@ -100,7 +127,7 @@ def run(proposals, dry_run):
     plan = {"datetime": _now(), "dry_run": dry_run, "te_uploaden": [r["nr"] for r in to_send],
             "overgeslagen": skipped}
     _save(folder / "upload_plan.json", plan)
-    print(f"Te uploaden: {len(to_send)} rijen; overgeslagen (gewijzigd): {len(skipped)}")
+    print(f"Te uploaden: {len(to_send)} rijen; overgeslagen (gewijzigd): {len(skipped)}  [{time.time() - t0:.1f} s]")
     for s in skipped:
         print(f"  OVERGESLAGEN rij {s['nr']}: nu {s['nu']!r} (reviewed={s['reviewed_nu']})")
     if dry_run:
@@ -115,8 +142,9 @@ def run(proposals, dry_run):
 
     # 3. terugleescontrole (+ reviewed opnieuw zetten waar nodig)
     readback, ok_rows = [], []
+    current = _current(to_send)
     for r in to_send:
-        now = tx_api.translation(r["id"])
+        now = current[r["id"]]
         text_ok = now.get("strings") == _strings(r["proposed"])
         if text_ok and not now.get("reviewed"):
             tx_api.patch_translations([(r["id"], None, True)])
@@ -127,7 +155,7 @@ def run(proposals, dry_run):
         if status == "ok":
             ok_rows.append(r)
     _save(folder / "readback.json", readback)
-    print(f"Teruggelezen: {len(ok_rows)} ok, {len(to_send) - len(ok_rows)} afwijkend")
+    print(f"Teruggelezen: {len(ok_rows)} ok, {len(to_send) - len(ok_rows)} afwijkend  [{time.time() - t0:.1f} s]")
     for b in readback:
         if b["status"] != "ok":
             print(f"  AFWIJKING rij {b['nr']}: {b}")
@@ -135,20 +163,27 @@ def run(proposals, dry_run):
     # 4. opmerkingen (idempotent)
     cpath = folder / "comments.json"
     comments = _load(cpath) if cpath.exists() else {}
-    posted = 0
-    for r in ok_rows:
-        note = (r.get("note") or "").strip()
-        if not note or r["id"] in comments:
-            continue
+    todo = [r for r in ok_rows if (r.get("note") or "").strip() and r["id"] not in comments]
+
+    def post(r):
+        note = r["note"].strip()
         try:
             resp = tx_api.post_comment(r["string_id"], LANG, note)
-            comments[r["id"]] = {"nr": r["nr"], "comment_id": (resp or {}).get("data", {}).get("id"),
-                                 "message": note, "datetime": _now()}
-            posted += 1
+            return r, {"nr": r["nr"], "comment_id": (resp or {}).get("data", {}).get("id"),
+                       "message": note, "datetime": _now()}
         except tx_api.TxError as e:
-            comments[r["id"]] = {"nr": r["nr"], "fout": str(e)}
-        _save(cpath, comments)
-    print(f"Opmerkingen geplaatst: {posted}")
+            return r, {"nr": r["nr"], "fout": str(e)}
+
+    posted = 0
+    # Transifex kent geen bulk voor opmerkingen; een paar tegelijk blijft ruim onder 500 verzoeken/minuut
+    with ThreadPoolExecutor(max_workers=COMMENT_WORKERS) as pool:
+        for r, entry in pool.map(post, todo):
+            comments[r["id"]] = entry
+            posted += "fout" not in entry
+            _save(cpath, comments)
+    fouten = [e for e in comments.values() if "fout" in e]
+    print(f"Opmerkingen geplaatst: {posted}" + (f"; fouten: {len(fouten)}" if fouten else "")
+          + f"  [{time.time() - t0:.1f} s]")
 
 
 if __name__ == "__main__":
