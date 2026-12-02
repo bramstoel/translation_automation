@@ -307,5 +307,11 @@
    "placeholder: mist"
   ],
   "reden": "'% completed' is geen printf-placeholder; het procentteken hoort bij het getal."
+ },
+ "## 🎨 Format texts to create rich messages\n\nIn Nextcloud Talk, you can use Markdown syntax to format your messages. For example, apply **bold** or *italic* formatting, or `highlight texts as code`. You can even create tables and add headings to your text.\n\nNeed to fix a typo or change formatting? Edit your message by clicking \"Edit message\" in the message menu.": {
+  "negeer": [
+   "code tussen backticks"
+  ],
+  "reden": "`highlight texts as code` is een voorbeeld van opmaak, geen code: de tekst wordt vertaald (`markeer tekst als code`)."
  }
 }

@@ -48,6 +48,7 @@ WARN_NL = [
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
+    (re.compile(r"provisi\w*|\b(ge)?(de)?provision\w*", re.I), "provisioning → inrichten / inrichting"),
     (re.compile(r"\b(server|client)[- ]side\b|\bfull[- ]disk\b", re.I), "server-side → aan serverzijde; full-disk → volledige schijf…"),
     (re.compile(r"\b[Aa]pp-[a-z]"), "app-samenstelling aaneen (appwachtwoord)"),
     (re.compile(r"\bAI(?=[a-z])|\bAI (apps?|taken|taak|functies?|functionaliteit|modellen?|providers?|integraties?|chat|tekst|afbeeldingen?)\b"), "afkorting + woord: AI-… met koppelteken"),

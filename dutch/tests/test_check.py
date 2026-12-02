@@ -65,6 +65,8 @@ CASES = [
     ("AI tasks", "AI-taken", "ok"),
     ("Server-side encryption", "Server-side versleuteling", "LET OP"),            # aan serverzijde
     ("Server-side encryption", "Versleuteling aan serverzijde", "ok"),
+    ("Account provisioning", "Account provisie", "LET OP"),                      # provisioning → inrichten
+    ("Account provisioning", "Accounts inrichten", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
