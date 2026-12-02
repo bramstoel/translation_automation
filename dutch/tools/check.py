@@ -48,6 +48,8 @@ WARN_NL = [
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
+    (re.compile(r"\b[Aa]pp-[a-z]"), "app-samenstelling aaneen (appwachtwoord)"),
+    (re.compile(r"\bAI(?=[a-z])|\bAI (apps?|taken|taak|functies?|functionaliteit|modellen?|providers?|integraties?|chat|tekst|afbeeldingen?)\b"), "afkorting + woord: AI-… met koppelteken"),
     (re.compile(r"\b[Ll]ogin(naam)?\b|\binlognaam\b"), "Login (zn.) → gebruikersnaam"),
     (re.compile(r"\b([Ii]nput|[Oo]utput)\b"), "input/output → invoer/uitvoer"),
     (re.compile(r"a\.u\.b\.|\balsjeblieft\b|\balstublieft\b", re.I), "please: weglaten of herschrijven"),
