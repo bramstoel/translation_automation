@@ -271,5 +271,17 @@
    "event (agenda)"
   ],
   "reden": "Events zijn hier evenementen (webinars), geen agenda-afspraken."
+ },
+ "Text variables can be used to evaluate a date value.<br>For example %today% can be used to highlight the data of today.<br>Operator and value are not relevant in this case.": {
+  "negeer": [
+   "placeholder: mist"
+  ],
+  "reden": "'%today% can' is geen printf-placeholder: %today% is een tekstvariabele van Analytics die ongewijzigd blijft."
+ },
+ "Open \"%s\"": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Vertaling begint met de placeholder: '\"%s\" openen'."
  }
 }

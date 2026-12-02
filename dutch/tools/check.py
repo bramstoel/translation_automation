@@ -174,7 +174,30 @@ def check_pair(src, tr):
     for rx, msg in WARN_NL:
         if rx.search(plain):
             warns.append(msg)
+    if is_imperative_button(src, tr):
+        warns.append("knop/label in gebiedende wijs: infinitief gebruiken")
     return errs, warns
+
+
+# Gebiedende wijs als eerste woord van een korte knop/label (geen instructie in lopende tekst)
+IMP_NL = re.compile(
+    r"(Toon|Verberg|Bewerk|Verwijder|Hernoem|Verplaats|Kies|Selecteer|Sorteer|Deel|Draai|Bewaar|Download|"
+    r"Upload|Zoek|Maak|Voeg|Open|Sluit|Kopieer|Annuleer|Stel|Ga|Zet|Herstel|Wis|Laad|Bekijk|Start|Stop|"
+    r"Markeer|Pas|Vernieuw|Ververs|Creëer|Wijzig|Sla|Leeg|Schakel|Activeer|Deactiveer|Genereer|Vertaal|"
+    r"Beheer|Exporteer|Importeer|Registreer|Verstuur|Verzend|Stuur|Plan|Beantwoord|Speel|Pauzeer|Spiegel|"
+    r"Hef|Verlaat|Word|Koppel|Ontkoppel|Blokkeer|Deblokkeer|Archiveer|Dupliceer|Vergroot|Verklein|Verberg|"
+    r"Bevestig|Probeer|Verbind|Accepteer|Weiger|Neem|Geef|Meld|Vind|Kopieer|Plak|Knip|Print|Druk)\b")
+IMP_EN = re.compile(r"[A-Z][a-z]+\b")
+
+
+def is_imperative_button(src, tr):
+    """Kort label (≤ 60 tekens, geen zin): bron begint met een werkwoord, vertaling met een gebiedende wijs."""
+    s, t = src.strip(), tr.strip()
+    if not t or len(s) > 60 or "\n" in s or s.endswith((".", "?", "!", ":")):
+        return False
+    if re.search(r",| to | so | if | om | zodat | als | die | dat ", t):
+        return False  # waarschijnlijk een instructie in lopende tekst
+    return bool(IMP_NL.match(t) and IMP_EN.match(s))
 
 
 def _length(src, tr, limit):
