@@ -71,7 +71,7 @@ WARN_NL = [
     (re.compile(r"\b(ge)?transcribe(er|ert|erd|erde|ren)\w*", re.I), "transcribe → transcriptie (werkwoord vermijden)"),
     (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
-    (re.compile(r"\bconversatie", re.I), "conversation → gesprek (thread in Mail: nog te beslissen)"),
+    (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
     (re.compile(r"\bmarkering(en)?\b", re.I), "tag → label"),

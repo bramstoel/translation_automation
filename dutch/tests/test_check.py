@@ -49,6 +49,12 @@ CASES = [
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
     ("Token expired. Reload.", "Token verlopen.  Herlaad.", "ERROR"),             # dubbele spatie tussen woorden
+    ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
+    ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
+    ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
+    ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding
+    ("Show all locations", "Toon alle locaties", "LET OP"),                       # knop in gebiedende wijs
+    ("Show all locations", "Alle locaties weergeven", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
