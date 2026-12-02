@@ -63,6 +63,8 @@ CASES = [
     ("App password", "Appwachtwoord", "ok"),
     ("AI tasks", "AI taken", "LET OP"),                                            # AI-… met koppelteken
     ("AI tasks", "AI-taken", "ok"),
+    ("Server-side encryption", "Server-side versleuteling", "LET OP"),            # aan serverzijde
+    ("Server-side encryption", "Versleuteling aan serverzijde", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
