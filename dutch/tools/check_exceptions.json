@@ -313,5 +313,17 @@
    "code tussen backticks"
   ],
   "reden": "`highlight texts as code` is een voorbeeld van opmaak, geen code: de tekst wordt vertaald (`markeer tekst als code`)."
+ },
+ "When this URL is specified, visitors will be redirected there after confirming their email address. A base64-encoded query parameter, \"d=...\", containing a JSON object with relevant data, will be added to the URL.": {
+  "negeer": [
+   "beletselteken"
+  ],
+  "reden": "\"d=...\" is een voorbeeld van een queryparameter (code), geen beletselteken."
+ },
+ "When this option is selected, the \"... action needed\" validation email will NOT be sent to the attendee. Instead, the \"... Appointment is confirmed\" message will be sent right away, and the \"All done\" page will be shown when the form is submitted.": {
+  "negeer": [
+   "beletselteken"
+  ],
+  "reden": "\"... action needed\" en \"... Appointment is confirmed\" citeren e-mailonderwerpen die zo beginnen; de bron gebruikt drie punten."
  }
 }
