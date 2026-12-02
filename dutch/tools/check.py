@@ -45,7 +45,7 @@ ERRORS_NL = [
 ]
 WARN_NL = [
     (re.compile(r"\b[Tt]ags?\b"), "tag → label (behalve HTML-/Git-tags)"),
-    (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling"),
+    (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
     (re.compile(r"provisi\w*|\b(ge)?(de)?provision\w*", re.I), "provisioning → inrichten / inrichting"),
@@ -68,7 +68,7 @@ WARN_NL = [
     (re.compile(r"\bmoderatoren\b", re.I), "moderator → meervoud moderators"),
     (re.compile(r"\b(klonen|kloon|gekloond)\b", re.I), "clone → dupliceren"),
     (re.compile(r"\w*kalender\w*", re.I), "calendar → agenda"),
-    (re.compile(r"\b(gebeurtenis\w*|evenement\w*)", re.I), "event (agenda) → afspraak"),
+    (re.compile(r"\b(gebeurtenis\w*|evenement\w*)", re.I), "event: agenda → afspraak; festival e.d. → evenement; systeem/Flow → gebeurtenis"),
     (re.compile(r"\b(genodigde\w*|aanwezigen)\b", re.I), "attendee → deelnemer"),
     (re.compile(r"\bkamer(s|naam|type)?\b", re.I), "room → ruimte"),
     (re.compile(r"\b(embed|insluit)[- ]?code\b", re.I), "embed code → invoegcode"),
