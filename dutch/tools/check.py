@@ -46,6 +46,8 @@ ERRORS_NL = [
 WARN_NL = [
     (re.compile(r"\b[Tt]ags?\b"), "tag → label (behalve HTML-/Git-tags)"),
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling"),
+    (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
+    (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
     (re.compile(r"\b[Ll]ogin(naam)?\b|\binlognaam\b"), "Login (zn.) → gebruikersnaam"),
     (re.compile(r"\b([Ii]nput|[Oo]utput)\b"), "input/output → invoer/uitvoer"),
     (re.compile(r"a\.u\.b\.|\balsjeblieft\b|\balstublieft\b", re.I), "please: weglaten of herschrijven"),

@@ -55,6 +55,10 @@ CASES = [
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding
     ("Show all locations", "Toon alle locaties", "LET OP"),                       # knop in gebiedende wijs
     ("Show all locations", "Alle locaties weergeven", "ok"),
+    ("Help & privacy", "Help & privacy", "LET OP"),                              # & → en
+    ("Help & privacy", "Help en privacy", "ok"),
+    ("Encryption", "Encryptie", "LET OP"),                                        # encryption → versleuteling
+    ("Encrypted files", "Versleutelde bestanden", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
