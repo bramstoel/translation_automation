@@ -48,6 +48,7 @@ WARN_NL = [
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
+    (re.compile(r"\b(QR|PDF|URL|IP|CSV|PNG|JPG|HTML|SMS|LDAP|SSL|TLS) (code|codes|bestand|bestanden|adres|adressen|sleutel|link|links|bericht|berichten|formaat|document|documenten|certificaat|server|verbinding)\b"), "afkorting + woord: koppelteken (QR-code)"),
     (re.compile(r"provisi\w*|\b(ge)?(de)?provision\w*", re.I), "provisioning → inrichten / inrichting"),
     (re.compile(r"\b(server|client)[- ]side\b|\bfull[- ]disk\b", re.I), "server-side → aan serverzijde; full-disk → volledige schijf…"),
     (re.compile(r"\b[Aa]pp-[a-z]"), "app-samenstelling aaneen (appwachtwoord)"),
@@ -139,6 +140,15 @@ def check_pair(src, tr):
     d = _diff("link-doel", _multiset(MD_LINK_TARGET, src, 1), _multiset(MD_LINK_TARGET, tr, 1))
     if d:
         errs.append(d)
+    # Witruimte tussen twee placeholders die in de bron naast elkaar staan (bv. "{temperature} {unit}")
+    for m in re.finditer(r"(?=(" + PLACEHOLDER.pattern + r")(\s*)(" + PLACEHOLDER.pattern + r"))", src):
+        p1, p2 = m.group(1), m.groups()[-1]
+        sep = src[m.start() + len(p1):].split(p2, 1)[0]
+        if sep.strip():
+            continue
+        t = re.search(re.escape(p1) + r"(\s*)" + re.escape(p2), tr)
+        if t and t.group(1) != sep:
+            errs.append(f"witruimte tussen {p1} en {p2} wijkt af van de bron")
     if _html_sig(src) != _html_sig(tr):
         errs.append("HTML-tags wijken af (tags, href/src/class of zelfsluitend)")
 

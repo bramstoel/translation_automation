@@ -67,6 +67,10 @@ CASES = [
     ("Server-side encryption", "Versleuteling aan serverzijde", "ok"),
     ("Account provisioning", "Account provisie", "LET OP"),                      # provisioning → inrichten
     ("Account provisioning", "Accounts inrichten", "ok"),
+    ("{temperature} {unit} rain", "{temperature}{unit} regen", "ERROR"),             # spatie tussen placeholders
+    ("{temperature} {unit} rain", "{temperature} {unit} regen", "ok"),
+    ("Log in with QR code", "Inloggen met QR code", "LET OP"),                      # QR-code
+    ("Log in with QR code", "Inloggen met QR-code", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
