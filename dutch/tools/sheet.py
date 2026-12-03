@@ -3,6 +3,7 @@
     python tools/sheet.py write <proposals.json> <blad.xlsx> [--prev <vorige proposals.json>]
         met --prev: rijen waarvan voorstel of toelichting is gewijzigd t.o.v. de vorige versie komen bovenaan,
         groen gemarkeerd, met de oude tekst in de kolom "Gewijzigd t.o.v. vorige versie".
+    Rijen met "alleen reviewen" in de groep (ongewijzigd voorgelegd) krijgen een paarse markering.
     python tools/sheet.py write <proposals.json> <blad.xlsx> --correctie
         correctieblad: "Huidig Nederlands" staat direct na "Engels" (het is de tekst die verandert).
     python tools/sheet.py read  <blad.xlsx> <proposals.json>   # neemt jouw correcties over in proposals.json
@@ -37,6 +38,7 @@ YELLOW = PatternFill("solid", fgColor="FFF2B2")
 QUESTION = PatternFill("solid", fgColor="F8CBAD")
 CHANGED = PatternFill("solid", fgColor="C6EFCE")
 READ = PatternFill("solid", fgColor="DDEBF7")
+REVIEW = PatternFill("solid", fgColor="E4DFEC")  # paars: ongewijzigd, alleen reviewen
 
 
 def _text(v):
@@ -104,6 +106,10 @@ def write(proposals, xlsx, prev=None, correction=False):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
         row[FIELDS.index("proposed")].fill = YELLOW
+        if "alleen reviewen" in (row[FIELDS.index("group")].value or ""):
+            for f in ("nr", "source", "current", "group"):
+                if f in FIELDS:
+                    row[FIELDS.index(f)].fill = REVIEW
         rc = row[FIELDS.index("read_carefully")]
         if rc.value:
             rc.fill = READ
