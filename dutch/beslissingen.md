@@ -1,5 +1,7 @@
 # Beslissingen: Nextcloud Nederlands
 
+Achtergrond en discussie: https://help.nextcloud.com/t/dutch-translations/227087/43
+
 ## Uitgangspunten
 
 Elk uitgangspunt heeft een reden en een bron. Alle beslissingen hieronder zijn genomen door de vertaler; tellingen
